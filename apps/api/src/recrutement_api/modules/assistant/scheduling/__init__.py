@@ -1,0 +1,41 @@
+"""Module de planification déterministe sous contraintes pour l'agent A7 (AI-08)."""
+
+from recrutement_api.modules.assistant.scheduling.solver import (
+    DEFAULT_INTERVIEW_DURATION_MINUTES,
+    MAX_OPTION_B_SLOTS,
+    MIN_EVALUATOR_LEVEL,
+    MIN_OPTION_B_SLOTS,
+    CandidateSpec,
+    DraftScheduleResult,
+    EvaluatorSpec,
+    InterviewTypeCode,
+    ModaliteCode,
+    ScheduleConflict,
+    ScheduledInterview,
+    SkillCriterion,
+    TimeSlot,
+    UncoveredSkill,
+    draft_schedule,
+    slots_overlap,
+    verify_zero_overlaps,
+)
+
+__all__ = [
+    "DEFAULT_INTERVIEW_DURATION_MINUTES",
+    "MAX_OPTION_B_SLOTS",
+    "MIN_EVALUATOR_LEVEL",
+    "MIN_OPTION_B_SLOTS",
+    "CandidateSpec",
+    "DraftScheduleResult",
+    "EvaluatorSpec",
+    "InterviewTypeCode",
+    "ModaliteCode",
+    "ScheduleConflict",
+    "ScheduledInterview",
+    "SkillCriterion",
+    "TimeSlot",
+    "UncoveredSkill",
+    "draft_schedule",
+    "slots_overlap",
+    "verify_zero_overlaps",
+]

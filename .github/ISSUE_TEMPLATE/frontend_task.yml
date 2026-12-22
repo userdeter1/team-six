@@ -1,0 +1,57 @@
+name: "Tâche Frontend (React 19 / TypeScript)"
+description: "Créer une issue d'implémentation sur l'interface web (apps/web)"
+title: "[FE-XX] "
+labels: ["track:frontend", "type:feature"]
+body:
+  - type: dropdown
+    id: owner
+    attributes:
+      label: Binôme Frontend (Architecture 100 % Chat-Centric + Panneaux Latéraux)
+      options:
+        - "Frontend A (Shell Chat-Centric/Auth/Sidebar, Panneaux Manager, DRH, Expérience Candidat légère)"
+        - "Frontend B (DataTable/CV Viewer, Panneaux Recruteur/Évaluateurs, Cœur Chat + JsonUiRenderer 7 cartes)"
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priorité (Go/No-Go H6.5)
+      options:
+        - "P0 — Critique MVP / Soutenance"
+        - "P1 — Bonus post Go/No-Go H6.5"
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Contexte & Rôle concerné (Chat-Centric + Panneau droit / Candidat léger)
+      description: "Rôle(s) (5 rôles internes en Chat-Centric style Claude, ou Candidat léger transactionnel sans LLM) et persona Annexe"
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Périmètre technique (cartes JsonUiRenderer, panneaux RightPanelHost, endpoints)
+      placeholder: |
+        - apps/web/src/modules/<module>/ (exposé par index.ts)
+        - Carte(s) inline dans le chat ou panneau latéral droit (zéro page portail classique)
+        - Schémas Zod + hooks TanStack Query
+        - États UI requis (loading, error, empty, 403, conflits)
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Critères d'acceptation (DoD)
+      value: |
+        - [ ] Validations formulaires Zod + gestion des erreurs API
+        - [ ] États loading / error / empty + responsive vérifiés
+        - [ ] Frontières ESLint entre modules respectées
+        - [ ] Tests Vitest + Testing Library et CI verte (format, lint, typecheck, test, build)
+    validations:
+      required: true
+  - type: input
+    id: branch
+    attributes:
+      label: Branche recommandée
+      placeholder: "feat/fe-xx-slug"

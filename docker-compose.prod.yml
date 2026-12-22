@@ -1,0 +1,81 @@
+# Stack Docker Compose de production (validation locale ou déploiement conteneurisé).
+# Aucun compte de démo : configurez .env avec des secrets de production (JWT_SECRET >= 32 car.).
+name: doxa-recrutement-prod
+
+services:
+  db:
+    image: pgvector/pgvector:0.8.1-pg17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-doxa}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD requis}
+      POSTGRES_DB: ${POSTGRES_DB:-doxa_recrutement}
+    volumes:
+      - db-prod-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build:
+      context: ./apps/api
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      APP_ENV: production
+      RUN_MIGRATIONS_ON_START: "true"
+      WEB_CONCURRENCY: ${WEB_CONCURRENCY:-2}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-doxa}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-doxa_recrutement}
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET (>=32 chars) requis en production}
+      COOKIE_SECURE: ${COOKIE_SECURE:-true}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080}
+      APP_PUBLIC_BASE_URL: ${APP_PUBLIC_BASE_URL:-http://localhost:8080}
+      DOCUMENT_STORAGE_DIR: /var/data/documents
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      RESEND_FROM_EMAIL: ${RESEND_FROM_EMAIL:-Doxa Recrutement <onboarding@resend.dev>}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_USE_TLS: ${SMTP_USE_TLS:-true}
+      SMTP_FROM_EMAIL: ${SMTP_FROM_EMAIL:-recrutement@doxa.com}
+      LLM_PROVIDER: ${LLM_PROVIDER:-openai_compatible}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_FAST_MODEL: ${LLM_FAST_MODEL:-ai-grid/Qwen/Qwen4-35B-A3B}
+      LLM_SMART_MODEL: ${LLM_SMART_MODEL:-ai-grid/Qwen/Qwen4-35B-A3B}
+      LLM_EMBEDDING_MODEL: ${LLM_EMBEDDING_MODEL:-local_hash}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      ADMIN_NOM: ${ADMIN_NOM:-Administrateur}
+      ADMIN_PRENOM: ${ADMIN_PRENOM:-Doxa}
+    volumes:
+      - documents-prod-data:/var/data/documents
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  web:
+    build:
+      context: ./apps/web
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      API_UPSTREAM: http://api:8000
+      PORT: 8080
+    ports:
+      - "${PUBLIC_HTTP_PORT:-8080}:8080"
+
+volumes:
+  db-prod-data:
+  documents-prod-data:

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Cahier des charges de la solution (Doxa Recrutement)
+    url: https://github.com/Tc-hackathon/team-six/blob/main/cahier_des_charges_solution.md
+    about: Référence fonctionnelle (9 étapes, 6 espaces, règles d'audit, seed Annexe, planning H0-H10)
+  - name: Architecture Agentique (LangGraph / LangChain)
+    url: https://github.com/Tc-hackathon/team-six/blob/main/architecture-agentique.md
+    about: Fiches A0 à A9, graphes LangGraph, catalogue des tools et garde-fous IA

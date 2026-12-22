@@ -1,0 +1,35 @@
+# Secrets et fichiers locaux (jamais versionnes)
+.env
+.env.*
+!.env.example
+credentials.md
+CLAUDE.md
+.claude/settings.local.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Node
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Editeurs et OS
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+*.log
+
+# Stockage local prive des documents (jamais versionne)
+var/

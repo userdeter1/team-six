@@ -1,0 +1,37 @@
+name: "Rapport de Bug"
+description: "Signaler un bug bloquant ou une régression sur Backend, Frontend ou Agentic AI"
+title: "[BUG] "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: track
+    attributes:
+      label: Track impacté
+      options:
+        - "Backend (apps/api)"
+        - "Frontend (apps/web)"
+        - "IA Agentique (modules/assistant)"
+        - "Infra / Docker / CI"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description du bug & Comportement attendu
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Étapes de reproduction
+      placeholder: |
+        1. Connecté en tant que persona ...
+        2. Action effectuée ...
+        3. Erreur observée (HTTP / UI / log)
+    validations:
+      required: true
+  - type: input
+    id: related_issue
+    attributes:
+      label: Issue liée (optionnel)
+      placeholder: "#12"

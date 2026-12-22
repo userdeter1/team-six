@@ -1,0 +1,74 @@
+name: "Tâche IA Agentique (LangGraph / LangChain)"
+description: "Créer une issue sur le module assistant IA (RAG, Tools, Workflows, Agents, Eval)"
+title: "[AI-XX] "
+labels: ["track:agentic", "type:feature"]
+body:
+  - type: dropdown
+    id: owner
+    attributes:
+      label: Binôme IA Agentique
+      options:
+        - "Agentic A (Socle/Guards/Traces, Ingestion pgvector, A4 RAG, A9 Copilote, Eval Suite)"
+        - "Agentic B (Couche Tools L/A, A0 Routeur, A6 Actions/Approval, A7 Agent Entretiens)"
+    validations:
+      required: true
+  - type: dropdown
+    id: autonomy
+    attributes:
+      label: Degré d'autonomie retenu (architecture-agentique.md)
+      options:
+        - "Chatbot (A1)"
+        - "Chatbot + recherche (A4, A9)"
+        - "Chatbot + outils avec interrupt() (A6)"
+        - "Workflow déterministe (A0, A2, A5, A8)"
+        - "Agent borné avec recursion_limit (A3, A7)"
+        - "Socle / Tools / Eval Suite"
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priorité (Go/No-Go H6.5)
+      options:
+        - "P0 — Critique MVP / Soutenance"
+        - "P1 — Bonus post Go/No-Go H6.5"
+    validations:
+      required: true
+  - type: textarea
+    id: spec
+    attributes:
+      label: Graphe LangGraph, Tools & Contrats ui_blocks[]
+      placeholder: |
+        - État du graphe, nœuds et conditions d'arrêt / escalade
+        - Tools Lecture (L) vs Action (A) utilisés
+        - Blocs ui_blocks[] retournés (liste blanche des 7 cartes)
+    validations:
+      required: true
+  - type: textarea
+    id: guardrails
+    attributes:
+      label: Contrôle humain, Permissions & Fiabilité
+      placeholder: |
+        - Pré-filtrage RBAC/ABAC depuis AgentUserContext (JWT)
+        - Porte interrupt() / Approval avant toute écriture
+        - Vérification format (Pydantic) + contenu/citations (guards.py)
+        - Trace locale dans ai_run_logs (zéro service externe)
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Critères d'acceptation & Mesure (DoD)
+      value: |
+        - [ ] Permissions vérifiées en code (aucun outil hors rôle)
+        - [ ] Zéro écriture sans confirmation humaine (si action)
+        - [ ] Sorties structurées et citations vérifiées (grounding check)
+        - [ ] Trace enregistrée dans ai_run_logs (aucune donnée candidat envoyée à un tiers)
+        - [ ] Tests pytest (LLM mocké en CI) + CI verte
+    validations:
+      required: true
+  - type: input
+    id: branch
+    attributes:
+      label: Branche recommandée
+      placeholder: "feat/ai-xx-slug"

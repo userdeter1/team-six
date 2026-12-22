@@ -1,0 +1,64 @@
+name: "Tâche Backend (FastAPI / SQLModel)"
+description: "Créer une issue d'implémentation sur l'API (apps/api)"
+title: "[BE-XX] "
+labels: ["track:backend", "type:feature"]
+body:
+  - type: dropdown
+    id: owner
+    attributes:
+      label: Binôme Backend
+      options:
+        - "Backend A (Core, Auth, Demandes, Offres, Décisions, Audit)"
+        - "Backend B (Candidatures, Documents/ABAC, Entretiens, Évaluations, Mailpit, Seed)"
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priorité (Go/No-Go H6.5)
+      options:
+        - "P0 — Critique MVP / Soutenance"
+        - "P1 — Bonus post Go/No-Go H6.5"
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Contexte & Objectif
+      description: "Lien avec cahier_des_charges_solution.md (étape, persona Annexe, règle métier)"
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Périmètre technique (modules, modèles, endpoints)
+      placeholder: |
+        - apps/api/src/recrutement_api/modules/<module>/
+        - Tables / migrations Alembic
+        - Endpoints REST & services internes exposés
+    validations:
+      required: true
+  - type: textarea
+    id: security_audit
+    attributes:
+      label: Règles RBAC/ABAC, Audit & Machine à états
+      placeholder: |
+        - Droits vérifiés côté serveur (401/403)
+        - Motifs obligatoires / transitions autorisées
+        - Lignes enregistrées dans audit_logs
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Critères d'acceptation (DoD)
+      value: |
+        - [ ] Migration Alembic réversible (une seule tête)
+        - [ ] Règles métier et RBAC/ABAC couvertes par tests pytest sur PostgreSQL
+        - [ ] Contrat OpenAPI à jour (/api/docs)
+        - [ ] CI verte (ruff, mypy strict, alembic, pytest)
+    validations:
+      required: true
+  - type: input
+    id: branch
+    attributes:
+      label: Branche recommandée
+      placeholder: "feat/be-xx-slug"

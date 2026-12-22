@@ -1,0 +1,133 @@
+/*
+ * Tokens de design Doxa Recrutement — prêts à recevoir les valeurs finales Figma (H2).
+ * Direction : neutralité minérale chaleureuse (inspiration éditoriale type Claude)
+ * + contrastes WCAG AA + différenciation sémantique stricte des statuts métier.
+ */
+:root {
+  /* Surfaces */
+  --color-bg-canvas: #faf9f6;
+  --color-bg-sidebar: #f2f0ec;
+  --color-bg-surface: #ffffff;
+  --color-bg-surface-hover: #f5f3ef;
+  --color-bg-surface-active: #eae6de;
+  --color-bg-input: #ffffff;
+  --color-bg-overlay: rgba(28, 25, 23, 0.36);
+
+  /* Bordures */
+  --color-border-subtle: #e5e1d8;
+  --color-border-default: #d6d0c4;
+  --color-border-strong: #b8b0a1;
+
+  /* Texte */
+  --color-text-primary: #1c1917;
+  --color-text-secondary: #57534e;
+  --color-text-muted: #78716c;
+  --color-text-inverse: #ffffff;
+
+  /* Accent Doxa (terracotta chaleureuse, haute lisibilité) */
+  --color-accent: #b4532a;
+  --color-accent-hover: #9a4421;
+  --color-accent-soft: #f9ebe4;
+  --color-accent-border: #eabca7;
+  --color-accent-text: #8c3a19;
+
+  /* Focus clavier accessible */
+  --color-focus-ring: rgba(180, 83, 42, 0.35);
+
+  /* Statuts sémantiques (strictement distincts : PRECISION_DEMANDEE = ambre, jamais rouge) */
+  --status-neutral-bg: #f5f5f4;
+  --status-neutral-border: #d6d3d1;
+  --status-neutral-text: #44403c;
+  --status-neutral-dot: #78716c;
+
+  --status-info-bg: #eff6ff;
+  --status-info-border: #bfdbfe;
+  --status-info-text: #1e40af;
+  --status-info-dot: #2563eb;
+
+  --status-success-bg: #f0fdf4;
+  --status-success-border: #bbf7d0;
+  --status-success-text: #166534;
+  --status-success-dot: #16a34a;
+
+  /* PRECISION_DEMANDEE, REVISION_STRATEGIE_DEMANDEE, REPORT_A_TRAITER — ambre / ocre */
+  --status-warning-bg: #fffbeb;
+  --status-warning-border: #fcd34d;
+  --status-warning-text: #92400e;
+  --status-warning-dot: #d97706;
+
+  /* REFUSEE, ECARTEE, NON_RETENUE, ANNULE, EXPIRE, REVOQUEE — rouge net */
+  --status-danger-bg: #fef2f2;
+  --status-danger-border: #fecaca;
+  --status-danger-text: #991b1b;
+  --status-danger-dot: #dc2626;
+
+  /* DESACCORD_A_ARBITRER — bordeaux/magenta distinct du refus simple */
+  --status-disagreement-bg: #fdf2f8;
+  --status-disagreement-border: #f9a8d4;
+  --status-disagreement-text: #9d174d;
+  --status-disagreement-dot: #db2777;
+
+  /* Typographie */
+  --font-sans:
+    'Inter', ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue',
+    Arial, sans-serif;
+  --font-serif: 'Source Serif 4', 'Iowan Old Style', Georgia, Cambria, 'Times New Roman', serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.875rem;
+
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.65;
+
+  /* Espacements */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* Rayons */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-pill: 9999px;
+
+  /* Ombres légères */
+  --shadow-xs: 0 1px 2px rgba(28, 25, 23, 0.04);
+  --shadow-sm: 0 2px 8px rgba(28, 25, 23, 0.06), 0 1px 2px rgba(28, 25, 23, 0.04);
+  --shadow-md: 0 8px 24px rgba(28, 25, 23, 0.08), 0 2px 6px rgba(28, 25, 23, 0.04);
+  --shadow-panel: -6px 0 24px rgba(28, 25, 23, 0.06);
+
+  /* Dimensions de layout du shell 3 zones */
+  --sidebar-width: 272px;
+  --topbar-height: 52px;
+  --chat-max-width: 960px;
+  --panel-default-width: 460px;
+  --panel-min-width: 340px;
+  --panel-max-width: 760px;
+
+  /* Couches z-index */
+  --z-base: 1;
+  --z-sticky: 20;
+  --z-drawer-backdrop: 40;
+  --z-drawer: 50;
+  --z-popover: 60;
+
+  /* Transitions */
+  --transition-fast: 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --transition-normal: 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}

@@ -1,0 +1,80 @@
+# Render Blueprint — Déploiement production complet (Postgres + API + Web SPA)
+# Documentation : https://render.com/docs/blueprint-spec
+
+databases:
+  - name: doxa-recrutement-db
+    plan: standard
+    databaseName: doxa_recrutement
+    user: doxa
+
+services:
+  - type: web
+    name: doxa-recrutement-api
+    runtime: docker
+    rootDir: apps/api
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    disk:
+      name: doxa-documents
+      mountPath: /var/data/documents
+      sizeGB: 10
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: RUN_MIGRATIONS_ON_START
+        value: "true"
+      - key: WEB_CONCURRENCY
+        value: "2"
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: RATE_LIMIT_ENABLED
+        value: "true"
+      - key: DOCUMENT_STORAGE_DIR
+        value: /var/data/documents
+      - key: DATABASE_URL
+        fromDatabase:
+          name: doxa-recrutement-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGINS
+        sync: false
+      - key: APP_PUBLIC_BASE_URL
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: RESEND_FROM_EMAIL
+        value: Doxa Recrutement <onboarding@resend.dev>
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: SMTP_USE_TLS
+        value: "true"
+      - key: SMTP_FROM_EMAIL
+        sync: false
+      - key: LLM_PROVIDER
+        value: openai_compatible
+      - key: LLM_API_KEY
+        sync: false
+      - key: LLM_BASE_URL
+        sync: false
+      - key: LLM_FAST_MODEL
+        value: ai-grid/Qwen/Qwen4-35B-A3B
+      - key: LLM_SMART_MODEL
+        value: ai-grid/Qwen/Qwen4-35B-A3B
+      - key: LLM_EMBEDDING_MODEL
+        value: local_hash
+
+  - type: web
+    name: doxa-recrutement-web
+    runtime: docker
+    rootDir: apps/web
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: API_UPSTREAM
+        sync: false
